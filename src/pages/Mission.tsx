@@ -70,29 +70,28 @@ export default function Mission() {
         image="/images/soutenir-hero.jpg"
       />
 
-      <section className="bg-background py-20 sm:py-28 relative overflow-hidden">
+      <section className="bg-background py-16 sm:py-20 lg:py-28 relative overflow-hidden">
         {/* Background decoration */}
         <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent" />
         <div className="absolute top-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-        
-        <div className="relative max-w-[1400px] mx-auto px-5 sm:px-8">
-          <div className="grid lg:grid-cols-12 gap-12">
+
+        <div className="relative max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
             {/* Tab nav */}
-            <aside className="lg:col-span-3">
+            <aside className="lg:col-span-3 min-w-0">
               <div className="lg:sticky lg:top-32 flex lg:flex-col gap-1 overflow-x-auto scrollbar-hide lg:overflow-visible border-b lg:border-b-0 lg:border-l border-border/50 pb-2 lg:pb-0">
                 {TABS.map((t) => (
                   <button
                     key={t.key}
                     onClick={() => setTab(t.key)}
-                    className={`group flex items-center gap-3 px-4 py-3.5 text-sm font-medium transition-all duration-300 whitespace-nowrap lg:whitespace-normal lg:border-l-2 -ml-px relative ${
+                    className={`group flex items-center gap-3 px-4 py-3.5 text-sm font-medium transition-all duration-300 whitespace-nowrap lg:whitespace-normal lg:border-l-2 -ml-px relative shrink-0 ${
                       tab === t.key 
                         ? "text-accent lg:border-accent bg-accent/5 rounded-lg lg:rounded-none lg:bg-transparent" 
                         : "text-foreground/55 hover:text-foreground hover:bg-accent/5 rounded-lg lg:rounded-none lg:bg-transparent lg:border-transparent"
                     }`}
                   >
-                    <span className="hidden lg:inline">{t.label}</span>
-                    <span className="lg:hidden">{t.label}</span>
+                    <span>{t.label}</span>
                     {tab === t.key && (
                       <motion.div
                         layoutId="activeTab"
@@ -106,7 +105,7 @@ export default function Mission() {
             </aside>
 
             {/* Content */}
-            <div className="lg:col-span-8 lg:col-start-5">
+            <div className="lg:col-span-8 lg:col-start-5 min-w-0">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={tab}
@@ -116,8 +115,8 @@ export default function Mission() {
                   transition={{ duration: 0.4, ease: "easeOut" }}
                 >
                   {/* Heading with icon */}
-                  <div className="flex items-start gap-4 mb-7">
-                    <h2 className="font-heading text-3xl sm:text-4xl leading-tight text-balance">
+                  <div className="flex items-start gap-4 mb-5 sm:mb-7">
+                    <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl leading-tight text-balance">
                       {active.heading}
                     </h2>
                   </div>
@@ -129,7 +128,7 @@ export default function Mission() {
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: i * 0.1 + 0.2 }}
-                      className="text-lg text-foreground/70 leading-relaxed mb-5"
+                      className="text-base sm:text-lg text-foreground/70 leading-relaxed mb-5"
                     >
                       {p}
                     </motion.p>
@@ -176,4 +175,4 @@ export default function Mission() {
       </section>
     </>
   );
-} 
+}

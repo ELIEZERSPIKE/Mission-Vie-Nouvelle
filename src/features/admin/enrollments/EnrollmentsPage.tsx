@@ -6,6 +6,7 @@ import {
   type GrantManualResponse,
   type StudentSearchResult,
 } from '../../../api/endpoints/enrollment';
+import { studentsApi } from '../../../api/endpoints/students';
 import { programsApi } from '../../../api/endpoints/programs';
 import { useState, useEffect, type FormEvent } from 'react';
 import { Button } from '../../../components/ui/button';
@@ -137,10 +138,10 @@ export function EnrollmentsPage() {
   const [showAllStudents, setShowAllStudents] = useState(false);
   const { data: allStudentsResponse, isLoading: allLoading, isError: allError } = useQuery({
     queryKey: ['students', 'all'],
-    queryFn: () => enrollmentsApi.studentSearch(''),
+    queryFn: () => studentsApi.index(),
     enabled: showAllStudents,
   });
-  const allStudents = allStudentsResponse?.results;
+  const allStudents = allStudentsResponse?.data;
 
   const handleToggleStudents = () => setShowAllStudents((prev) => !prev);
 
@@ -301,6 +302,10 @@ export function EnrollmentsPage() {
                   )}
                 </div>
 
+                <Button type="button" variant="outline" onClick={startCreation} className="mt-3">
+                  Créer un compte étudiant
+                </Button>
+
                 {lookup.status === 'results' && (
                   <div className="mt-2 border border-border/40">
                     {lookup.results.length === 0 && (
@@ -317,13 +322,6 @@ export function EnrollmentsPage() {
                         {u.email ? ` — ${u.email}` : ''}
                       </button>
                     ))}
-                    <button
-                      type="button"
-                      onClick={startCreation}
-                      className="block w-full px-4 py-3 text-left text-sm font-medium text-primary hover:bg-muted"
-                    >
-                      Aucun ne correspond — créer un nouveau compte
-                    </button>
                   </div>
                 )}
               </div>

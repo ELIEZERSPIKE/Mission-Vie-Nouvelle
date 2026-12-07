@@ -61,7 +61,7 @@ export default function Footer() {
               <p className="flex items-start gap-3">
                 <Mail size={16} className="mt-0.5 text-accent shrink-0" />
                 <a
-                  href="mailto:contact@vienouvelletogo.org"
+                  href="mailto:contact@missionvienouvelle.org"
                   className="break-all hover:text-accent transition-colors"
                 >
                   contact@vienouvelletogo.org
@@ -70,10 +70,10 @@ export default function Footer() {
               <p className="flex items-start gap-3">
                 <Phone size={16} className="mt-0.5 text-accent shrink-0" />
                 <a
-                  href="tel:+22890000000"
+                  href="tel:+22893232333"
                   className="whitespace-nowrap hover:text-accent transition-colors"
                 >
-                  +228 90 00 00 00
+                  +228 90 23 23 33
                 </a>
               </p>
             </div>

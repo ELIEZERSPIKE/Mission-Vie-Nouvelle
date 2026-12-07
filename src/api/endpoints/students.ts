@@ -27,12 +27,26 @@ export interface CreateStudentResponse {
   temporary_password?: string;
 }
 
+export interface StudentsListResponse {
+  data: StudentUser[];
+  current_page: number;
+  last_page: number;
+  per_page: number;
+  total: number;
+}
+
 export const studentsApi = {
+  index: async (page = 1, search?: string): Promise<StudentsListResponse> => {
+    const { data } = await axiosClient.get('/students', {
+      params: { page, per_page: 100, ...(search ? { search } : {}) },
+    });
+    return data;
+  },
+
   /**
    * Crée un compte étudiant au guichet, ou retourne le compte existant
    * (already_exists: true) si le téléphone est déjà enregistré.
    */
-  // src/api/endpoints/students.ts
   store: async (
     payload: CreateStudentPayload,
   ): Promise<CreateStudentResponse> => {

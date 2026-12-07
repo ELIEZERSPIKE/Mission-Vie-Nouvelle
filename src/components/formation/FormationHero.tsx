@@ -109,7 +109,7 @@ export default function FormationHero({ onSelectBranch }: FormationHeroProps): R
                 onClick={() => onSelectBranch("fathet")}
                 className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 px-6 py-3 rounded-lg font-medium transition-colors shadow-sm text-sm"
               >
-                Fatehet (La Faculté de Théologie de Togoville) 
+                Fathet (La Faculté de Théologie de Togoville) 
               </a>
               <a
                 href="#institut-biblique"

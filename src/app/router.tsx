@@ -20,6 +20,8 @@ import { ResetPasswordPage } from '../features/auth/ResetPasswordPage';
 import { ChangePasswordPage } from '../features/auth/ChangePasswordPage';
 import { ProtectedRoute } from '../auth/ProtectedRoute';
 import { RequireAuthOnly } from '../auth/RequireAuthOnly';
+import { FeatureGate } from '../auth/FeatureGate';
+import { ONLINE_PAYMENTS_ENABLED } from '../config/features';
 import { AdminLayout } from '../shared/layouts/AdminLayout';
 import { StudentLayout } from '../shared/layouts/StudentLayout';
 import { ProgramsPage } from '../features/admin/programs/ProgramsPage';
@@ -43,6 +45,9 @@ import { NotesTestPage } from '../shared/features/notepad/NotesTestPage';
 import { InquiriesListPage } from '../features/admin/inquiery/InquiriesListPage';
 import { InquiryDetailPage } from '../features/admin/inquiery/InquiryDetailPage';
 import { StudentYearPage } from '../features/student/pages/StudentYearPage';
+import ChurchesAdminPage from '../features/admin/churches/ChurchesAdminPage';
+import ChurchLoginPage from '../features/church/pages/ChurchLoginPage';
+import ChurchReportsPage from '../features/church/pages/ChurchReportsPage';
 import RootLayout from '@/components/layout/RootLayout'; // ← AJOUTer pour le scroll top des pages 
 
 
@@ -88,6 +93,7 @@ const router = createBrowserRouter([
           { path: '/contact', element: <Contact /> },
           { path: '/soutenir', element: <Soutenir /> },
           { path: '/maintenance', element: <MaintenancePage /> },
+          // Formulaires publics : restent ouverts (aucune dépendance à l'agrégateur de paiement)
           { path: '/inscription/institut-biblique', element: <InscriptionInstitutBibliquePage /> },
           { path: '/inscription/fathet', element: <InscriptionFathetPage /> },
         ],
@@ -95,10 +101,19 @@ const router = createBrowserRouter([
 
   // ── Pages d'authentification (layout propre, sans Navbar publique) ─
   { path: '/login', element: <LoginPage /> },
-  { path: '/register', element: <RegisterPage /> },
+  {
+    element: <FeatureGate enabled={ONLINE_PAYMENTS_ENABLED} />,
+    children: [
+      { path: '/register', element: <RegisterPage /> },
+    ],
+  },
   { path: '/unauthorized', element: <UnauthorizedPage /> },
   { path: '/forgot-password', element: <ForgotPasswordPage /> },
   { path: '/reset-password', element: <ResetPasswordPage /> },
+
+  // ── Espace pasteur : token propre à l'église, hors JWT (volontairement sans ProtectedRoute) ──
+  { path: '/eglise/connexion', element: <ChurchLoginPage /> },
+  { path: '/eglise/rapports', element: <ChurchReportsPage /> },
 
   // ── Route protégée minimale : juste "être connecté" ───────────────
   {
@@ -117,14 +132,24 @@ const router = createBrowserRouter([
     errorElement: <NotFoundPage />,
     children: [
       { path: '/content/:contentItemId', element: <SubjectContentPage /> },
-      { path: '/fake-payment/:transactionId', element: <FakePaymentPage /> },
+      {
+        element: <FeatureGate enabled={ONLINE_PAYMENTS_ENABLED} />,
+        children: [
+          { path: '/fake-payment/:transactionId', element: <FakePaymentPage /> },
+        ],
+      },
 
       {
         element: <StudentLayout />,
         children: [
           { path: '/student', element: <StudentDashboardPage /> },
           { path: '/student/my-courses', element: <MyCoursesPage /> },
-          { path: '/student/enroll/:yearId', element: <EnrollInfoPage /> },
+          {
+            element: <FeatureGate enabled={ONLINE_PAYMENTS_ENABLED} />,
+            children: [
+              { path: '/student/enroll/:yearId', element: <EnrollInfoPage /> },
+            ],
+          },
           { path: '/student/profile', element: <ProfilePage /> },
           { path: '/student/group-resources/:yearId', element: <GroupResourcesPage /> },
           { path: '/student/years/:yearId', element: <StudentYearPage /> },
@@ -174,6 +199,12 @@ const router = createBrowserRouter([
               { path: '/admin/group-resources/:yearId', element: <GroupResourcesPage /> },
               { path: '/admin/inquiries', element: <InquiriesListPage /> },
               { path: '/admin/inquiries/:id', element: <InquiryDetailPage /> },
+            ],
+          },
+          {
+            element: <ProtectedRoute requiredPermission="church.manage" />,
+            children: [
+              { path: '/admin/churches', element: <ChurchesAdminPage /> },
             ],
           },
         ],

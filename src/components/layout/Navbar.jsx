@@ -177,7 +177,7 @@ export default function Navbar() {
         </Link>
 
         {/* Navigation Desktop */}
-        <nav className="hidden xl:flex items-center gap-6 2xl:gap-8">
+        <nav className="hidden 2xl:flex items-center gap-6 2xl:gap-8">
           {NAV.map((item) => (
             <Link
               key={item.to}
@@ -195,17 +195,17 @@ export default function Navbar() {
         {/* Actions Desktop */}
         <div className="flex items-center gap-3 shrink-0">
           {/* Bouton Soutenir */}
-          <Link
+          {/* <Link
             to="/soutenir"
             className="hidden sm:inline-flex items-center px-5 py-2.5 text-sm font-medium transition-all duration-300 bg-accent text-accent-foreground hover:bg-accent/90 rounded-md shadow-md hover:shadow-lg"
           >
             Soutenir
-          </Link>
+          </Link> */}
 
           {/* ─── Auth Desktop : Se connecter a la plateforme de cours en ligne ──────────────── */}
           {!isLoading && !user && (
             <Link
-              to="/maintenance"
+              to="/login"
               className="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-sm font-medium transition-all duration-300 rounded-md border border-primary/30 text-primary hover:bg-primary/5"
             >
               <LogIn size={15} />
@@ -275,8 +275,9 @@ export default function Navbar() {
           {/* Bouton hamburger */}
           <button
             onClick={() => setOpen(!open)}
-            className="xl:hidden p-1.5 text-primary transition-colors duration-300"
+            className="2xl:hidden shrink-0 p-2 rounded-md border border-border/60 text-primary transition-colors duration-300 hover:bg-accent/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
             aria-label="Menu"
+            aria-expanded={open}
           >
             {open ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -286,7 +287,7 @@ export default function Navbar() {
       {/* Menu Mobile */}
       <div
         ref={menuRef}
-        className={`xl:hidden overflow-hidden transition-all duration-300 ease-in-out ${
+        className={`2xl:hidden overflow-hidden transition-all duration-300 ease-in-out ${
           open ? "max-h-[calc(100vh-64px)] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
@@ -319,7 +320,7 @@ export default function Navbar() {
             {/* ─── Auth Mobile ──────────────────────────────────────── */}
             {!isLoading && !user && (
               <Link
-                to="/maintenance"
+                to="/login"
                 className="mt-3 inline-flex items-center justify-center gap-2 px-5 py-3 border border-primary text-primary font-medium rounded-md hover:bg-primary/5 transition-colors"
                 onClick={() => setOpen(false)}
               >

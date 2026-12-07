@@ -69,44 +69,49 @@ export default function Eglises(): React.JSX.Element {
         image="/images/eglises-hero.jpg"
       />
 
-      <section className="bg-background py-16 sm:py-24">
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8">
+      <section className="bg-background py-12 sm:py-16 lg:py-24">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* === Recherche compacte + Filtres === */}
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-10">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4 mb-8 sm:mb-10">
 
-            {/* Filtres par région */}
+            {/* Filtres par région : scroll horizontal sur mobile, wrap à partir de lg */}
             <motion.div
               initial="hidden"
               animate="visible"
               variants={containerVariants}
-              className="flex flex-wrap gap-2 order-2 lg:order-1"
+              className="order-2 lg:order-1 -mx-4 sm:mx-0 px-4 sm:px-0"
             >
-              {REGIONS.map((r) => {
-                const isActive = region === r;
-                return (
-                  <motion.button
-                    key={r}
-                    variants={cardVariants}
-                    whileTap={{ scale: 0.96 }}
-                    onClick={() => setRegion(r)}
-                    className={`relative px-4 py-2 text-xs sm:text-sm rounded-full border transition-colors duration-200 ${
-                      isActive
-                        ? "bg-primary text-primary-foreground border-primary"
-                        : "border-border text-foreground/60 hover:border-accent/60 hover:text-foreground"
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="activeRegionPill"
-                        className="absolute inset-0 bg-primary rounded-full -z-10"
-                        transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                      />
-                    )}
-                    <span className="relative z-10">{r}</span>
-                  </motion.button>
-                );
-              })}
+              <div
+                className="flex flex-nowrap lg:flex-wrap gap-2 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0"
+                style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+              >
+                {REGIONS.map((r) => {
+                  const isActive = region === r;
+                  return (
+                    <motion.button
+                      key={r}
+                      variants={cardVariants}
+                      whileTap={{ scale: 0.96 }}
+                      onClick={() => setRegion(r)}
+                      className={`relative shrink-0 whitespace-nowrap px-4 py-2 text-xs sm:text-sm rounded-full border transition-colors duration-200 ${
+                        isActive
+                          ? "bg-primary text-primary-foreground border-primary"
+                          : "border-border text-foreground/60 hover:border-accent/60 hover:text-foreground"
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="activeRegionPill"
+                          className="absolute inset-0 bg-primary rounded-full -z-10"
+                          transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                        />
+                      )}
+                      <span className="relative z-10">{r}</span>
+                    </motion.button>
+                  );
+                })}
+              </div>
             </motion.div>
 
             {/* Recherche compacte */}
@@ -125,7 +130,7 @@ export default function Eglises(): React.JSX.Element {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Rechercher…"
-                className="w-full pl-9 pr-3 py-2 bg-background border border-border rounded-full text-xs sm:text-sm
+                className="w-full pl-9 pr-3 py-2.5 sm:py-2 bg-background border border-border rounded-full text-sm
                            placeholder:text-foreground/40
                            focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/20
                            transition-all duration-200"
@@ -142,7 +147,7 @@ export default function Eglises(): React.JSX.Element {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                className="text-[11px] uppercase tracking-[0.2em] text-foreground/40 mb-6"
+                className="text-[11px] uppercase tracking-[0.2em] text-foreground/40 mb-5 sm:mb-6"
               >
                 {filtered.length} église{filtered.length > 1 ? "s" : ""}
               </motion.p>
@@ -156,7 +161,7 @@ export default function Eglises(): React.JSX.Element {
               variants={containerVariants}
               initial="hidden"
               animate="visible"
-              className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"
             >
               <AnimatePresence mode="popLayout">
                 {filtered.map((c) => {
@@ -175,17 +180,17 @@ export default function Eglises(): React.JSX.Element {
                       initial="hidden"
                       animate="visible"
                       exit="exit"
-                      className="group relative bg-background border border-border/70 rounded-2xl p-6 sm:p-7
-                                 hover:border-accent/60 transition-colors"
+                      className="group relative bg-background border border-border/70 rounded-2xl p-5 sm:p-6 lg:p-7
+                                 hover:border-accent/60 transition-colors min-w-0"
                     >
                       {/* Badge région discret */}
-                      <p className="text-[10px] uppercase tracking-[0.2em] text-accent/80 mb-2.5 flex items-center gap-1.5">
-                        <MapPin size={10} />
-                        {c.region}
+                      <p className="text-[10px] uppercase tracking-[0.2em] text-accent/80 mb-2.5 flex items-center gap-1.5 flex-wrap">
+                        <MapPin size={10} className="shrink-0" />
+                        <span className="break-words">{c.region}</span>
                       </p>
 
                       {/* Nom */}
-                      <h3 className="font-heading text-lg leading-snug mb-5 text-foreground">
+                      <h3 className="font-heading text-base sm:text-lg leading-snug mb-4 sm:mb-5 text-foreground break-words">
                         <TextRoll>{c.name}</TextRoll>
                       </h3>
 
@@ -195,10 +200,10 @@ export default function Eglises(): React.JSX.Element {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 text-sm text-foreground/60
-                                   hover:text-accent transition-colors"
+                                   hover:text-accent transition-colors flex-wrap"
                       >
-                        <MessageCircle size={13} />
-                        <span>{c.phone}</span>
+                        <MessageCircle size={13} className="shrink-0" />
+                        <span className="break-words">{c.phone}</span>
                       </a>
                     </motion.article>
                   );
@@ -216,7 +221,7 @@ export default function Eglises(): React.JSX.Element {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="text-center py-20 px-6 max-w-lg mx-auto"
+                className="text-center py-16 sm:py-20 px-4 sm:px-6 max-w-lg mx-auto"
               >
                 {/* Badge discret */}
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full
@@ -230,7 +235,7 @@ export default function Eglises(): React.JSX.Element {
                   En implémentation
                 </div>
 
-                <h3 className="font-heading text-2xl sm:text-3xl mb-3 text-balance">
+                <h3 className="font-heading text-xl sm:text-2xl lg:text-3xl mb-3 text-balance">
                   La région <span className="text-accent">Centrale</span> arrive bientôt.
                 </h3>
 
@@ -244,7 +249,7 @@ export default function Eglises(): React.JSX.Element {
                     setRegion("Toutes");
                     setQuery("");
                   }}
-                  className="mt-10 inline-flex items-center gap-2 px-6 py-2.5 rounded-full
+                  className="mt-8 sm:mt-10 inline-flex items-center gap-2 px-6 py-2.5 rounded-full
                              border border-border text-sm text-foreground/70
                              hover:border-accent/60 hover:text-accent transition-colors"
                 >
@@ -262,9 +267,9 @@ export default function Eglises(): React.JSX.Element {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3 }}
-                className="text-center py-20"
+                className="text-center py-16 sm:py-20 px-4"
               >
-                <p className="text-foreground/50 text-base">
+                <p className="text-foreground/50 text-sm sm:text-base">
                   Aucune église ne correspond à votre recherche.
                 </p>
                 <button
@@ -283,7 +288,7 @@ export default function Eglises(): React.JSX.Element {
       </section>
 
       {/* === Section Adoration épurée === */}
-      <section className="relative py-24 sm:py-32 bg-primary text-primary-foreground">
+      <section className="relative py-16 sm:py-24 lg:py-32 bg-primary text-primary-foreground">
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/90 to-primary/80" />
 
         <motion.div
@@ -291,23 +296,23 @@ export default function Eglises(): React.JSX.Element {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative max-w-[1400px] mx-auto px-5 sm:px-8 text-center"
+          className="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 text-center"
         >
-          <p className="text-[11px] uppercase tracking-[0.3em] text-accent mb-5">
+          <p className="text-[11px] uppercase tracking-[0.3em] text-accent mb-4 sm:mb-5">
             Communion
           </p>
 
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl leading-[1.1] text-balance max-w-3xl mx-auto">
+          <h2 className="font-heading text-2xl sm:text-4xl lg:text-5xl leading-[1.15] sm:leading-[1.1] text-balance max-w-3xl mx-auto">
             Adorez là où votre cœur se sent chez lui.
           </h2>
 
-          <p className="mt-6 text-base sm:text-lg text-primary-foreground/70 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-5 sm:mt-6 text-sm sm:text-lg text-primary-foreground/70 max-w-2xl mx-auto leading-relaxed">
             Chaque église de la mission Vie Nouvelle est un lieu d'accueil où la foi se vit
             ensemble. Rejoignez une communauté proche de vous et adorez aux côtés de croyants
             qui partagent le même chemin.
           </p>
 
-          <div className="mt-10">
+          <div className="mt-8 sm:mt-10">
             <a
               href="#top"
               className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-primary rounded-full

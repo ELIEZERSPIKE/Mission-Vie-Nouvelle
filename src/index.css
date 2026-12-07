@@ -34,10 +34,30 @@
     @apply border-border;
   }
 
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     @apply bg-background text-foreground font-body;
+    overflow-x: hidden;
+  }
+
+  img,
+  video,
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Empêche les débordements horizontaux causés par du texte long (emails, URLs...) */
+  p,
+  a,
+  span {
+    overflow-wrap: break-word;
   }
 }
+
 @layer components {
   .text-or-clair {
     color: hsl(36 55% 58%);
@@ -52,15 +72,6 @@
       hsl(77 35% 20%) 35%,
       hsl(214 32% 17%) 100%
     );
-  }
-}
-
-@layer components {
-  .text-or-clair {
-    color: hsl(36 55% 58%);
-  }
-  .bg-or-clair {
-    background-color: hsl(36 55% 58%);
   }
   .footer-white {
     background: hsl(0 0% 100%);
@@ -83,5 +94,24 @@
     html {
       scroll-behavior: auto;
     }
+  }
+}
+
+/* Conteneur fluide réutilisable pour toutes les sections (padding qui s'adapte à l'écran) */
+@layer components {
+  .container-fluid {
+    @apply w-full mx-auto px-5 sm:px-8 lg:px-10;
+    max-width: 1400px;
+  }
+}
+
+/* Masque la scrollbar (Chrome/Safari/Firefox/IE) sur les listes scrollables horizontales */
+@layer utilities {
+  .scrollbar-hide {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
   }
 }

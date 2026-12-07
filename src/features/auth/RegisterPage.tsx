@@ -9,6 +9,11 @@ import { AuthToastViewport } from './components/AuthToast';
 import { authToast } from './lib/authToast';
 import { AUTH_GLOW_BUTTON_CLASS } from './lib/authGlow';
 
+const INPUT_CLASS = 'h-11 w-full text-base sm:text-sm';
+
+const EYE_BUTTON_CLASS =
+  'absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-md text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+
 export function RegisterPage() {
   const { register } = useAuth();
   const navigate = useNavigate();
@@ -54,19 +59,21 @@ export function RegisterPage() {
   };
 
   return (
-    <main className="min-h-screen bg-background px-5 py-10 text-foreground sm:px-8 sm:py-16">
+    <main className="min-h-dvh bg-background px-4 py-8 text-foreground sm:px-8 sm:py-16">
       <AuthToastViewport />
-      <div className="mx-auto grid w-full max-w-5xl gap-10 border-t border-border/40 pt-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-16 md:pt-12">
-        <header className="max-w-md">
-          <p className="mb-5 text-sm font-medium tracking-wide text-primary">Institut Biblique Vie Nouvelle</p>
-          <h1 className="font-serif text-4xl leading-tight text-foreground sm:text-5xl">Créer un compte</h1>
-          <p className="mt-5 max-w-sm text-base leading-7 text-muted-foreground">
+      <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-8 border-t border-border/40 pt-6 sm:pt-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-10 md:pt-12 lg:gap-16">
+        <header className="mx-auto w-full max-w-xl md:mx-0 md:max-w-md">
+          <p className="mb-3 text-sm font-medium tracking-wide text-primary sm:mb-5">Institut Biblique Vie Nouvelle</p>
+          <h1 className="font-serif text-3xl leading-tight text-foreground sm:text-4xl lg:text-5xl">
+            Créer un compte
+          </h1>
+          <p className="mt-3 max-w-sm text-sm leading-6 text-muted-foreground sm:mt-5 sm:text-base sm:leading-7">
             Rejoignez votre espace d'apprentissage et commencez votre parcours de formation.
           </p>
         </header>
 
-        <form onSubmit={handleSubmit} className="w-full max-w-xl md:justify-self-end">
-          <div className="grid gap-5 sm:grid-cols-2">
+        <form onSubmit={handleSubmit} className="mx-auto w-full min-w-0 max-w-xl md:mx-0 md:justify-self-end">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="first-name">Prénom</Label>
               <Input
@@ -75,7 +82,7 @@ export function RegisterPage() {
                 onChange={(e: ChangeEvent<HTMLInputElement>) => setFirstName(e.target.value)}
                 autoComplete="given-name"
                 required
-                className="h-11"
+                className={INPUT_CLASS}
               />
             </div>
             <div className="space-y-2">
@@ -86,7 +93,7 @@ export function RegisterPage() {
                 onChange={(e: ChangeEvent<HTMLInputElement>) => setLastName(e.target.value)}
                 autoComplete="family-name"
                 required
-                className="h-11"
+                className={INPUT_CLASS}
               />
             </div>
           </div>
@@ -99,8 +106,9 @@ export function RegisterPage() {
               value={email}
               onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
               autoComplete="email"
+              autoCapitalize="none"
               required
-              className="h-11"
+              className={INPUT_CLASS}
             />
           </div>
 
@@ -108,15 +116,16 @@ export function RegisterPage() {
             <Label htmlFor="phone">Téléphone (optionnel)</Label>
             <Input
               id="phone"
+              type="tel"
               value={phone}
               onChange={(e: ChangeEvent<HTMLInputElement>) => setPhone(e.target.value)}
               autoComplete="tel"
-              className="h-11"
+              className={INPUT_CLASS}
             />
           </div>
 
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
-            <div className="space-y-2">
+          <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <div className="flex flex-col justify-between gap-2">
               <Label htmlFor="password">Mot de passe</Label>
               <div className="relative">
                 <Input
@@ -125,21 +134,22 @@ export function RegisterPage() {
                   value={password}
                   onChange={(e: ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
                   autoComplete="new-password"
+                  autoCapitalize="none"
                   required
                   minLength={8}
-                  className="h-11 pr-11"
+                  className={`${INPUT_CLASS} pr-12`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
-                  className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:text-foreground"
+                  className={EYE_BUTTON_CLASS}
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
             </div>
-            <div className="space-y-2">
+            <div className="flex flex-col justify-between gap-2">
               <Label htmlFor="password-confirmation">Confirmer le mot de passe</Label>
               <div className="relative">
                 <Input
@@ -148,19 +158,18 @@ export function RegisterPage() {
                   value={passwordConfirmation}
                   onChange={(e: ChangeEvent<HTMLInputElement>) => setPasswordConfirmation(e.target.value)}
                   autoComplete="new-password"
+                  autoCapitalize="none"
                   required
                   minLength={8}
-                  className="h-11 pr-11"
+                  className={`${INPUT_CLASS} pr-12`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPasswordConfirmation((v) => !v)}
-                  aria-label={
-                    showPasswordConfirmation ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
-                  }
-                  className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:text-foreground"
+                  aria-label={showPasswordConfirmation ? 'Masquer la confirmation' : 'Afficher la confirmation'}
+                  className={EYE_BUTTON_CLASS}
                 >
-                  {showPasswordConfirmation ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showPasswordConfirmation ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
             </div>
